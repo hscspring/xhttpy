@@ -198,15 +198,8 @@ class AsyncStreamResponse:
             async for line in self._response.aiter_lines():
                 yield line
         else:
-            # aiohttp 需要手动处理行分割
-            buffer = b""
-            async for chunk in self._response.content.iter_any():
-                buffer += chunk
-                while b"\n" in buffer:
-                    line, buffer = buffer.split(b"\n", 1)
-                    yield line.decode(errors="ignore")
-            if buffer:
-                yield buffer.decode(errors="ignore")
+            async for line in self._resp.content:
+                yield line.decode(errors="ignore").rstrip("\n")
     
     async def iter_bytes(self, chunk_size: int = 1024) -> AsyncIterator[bytes]:
         if self._backend == "httpx":
