@@ -101,7 +101,6 @@ async with client.stream("GET", "https://httpbin.org/stream/10") as resp:
 ```python
 client = SmartHTTP(
     base_url="https://api.example.com",  # 基础 URL（可省略路径前缀）
-    timeout=30.0,                         # 超时时间（秒）
     headers={"Authorization": "Bearer xxx"},  # 默认请求头
     backend="httpx",                      # 后端引擎：httpx 或 aiohttp
 )
